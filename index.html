@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スクール紹介 | Expanse.. エクスパンス Beauty Relaxation Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-dark: #1e1a17;
+      --bg-mid: #2a2420;
+      --gold: #b8962e;
+      --gold-light: #d4af5a;
+      --gold-btn: #a07c2a;
+      --white: #ffffff;
+      --text-muted: #c8c0b8;
+      --text-light: #e8e0d8;
+    }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: var(--bg-dark);
+      color: var(--white);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      height: 380px;
+      background: linear-gradient(135deg, #1a1208 0%, #3a2e18 30%, #2a2010 60%, #1a1208 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(184,150,46,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 30%, rgba(184,150,46,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 70%, rgba(184,150,46,0.08) 0%, transparent 40%);
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.7;
+    }
+    .hero-content { text-align: center; position: relative; z-index: 1; }
+    .hero-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      margin-bottom: 4px;
+    }
+    .hero-school {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .hero-title {
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .hero-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 2;
+    }
+
+    /* ========== BREADCRUMB ========== */
+    .breadcrumb {
+      background: #252018;
+      padding: 12px 40px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex; gap: 8px; align-items: center;
+    }
+    .breadcrumb span { color: var(--text-muted); }
+
+    /* ========== SECTION BASE ========== */
+    section { padding: 80px 40px; }
+    .section-title {
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 4px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .section-line {
+      width: 40px; height: 1px;
+      background: var(--gold);
+      margin: 0 auto 20px;
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      line-height: 2.2;
+      margin-bottom: 48px;
+    }
+
+    /* ========== ABOUT SCHOOL ========== */
+    .about-school { background: var(--bg-mid); }
+    .about-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-lead {
+      font-size: 16px;
+      color: var(--gold-light);
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+    .about-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 2.4;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid var(--gold-btn);
+      padding: 12px 24px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-light);
+      margin-top: 28px;
+      transition: background 0.3s;
+    }
+    .btn-outline:hover { background: rgba(184,150,46,0.15); }
+    .btn-outline::after { content: '→'; color: var(--gold); }
+    .about-image {
+      aspect-ratio: 4/3;
+      background: #3a3028;
+      overflow: hidden;
+    }
+    .about-image img { width: 100%; height: 100%; object-fit: cover; }
+    .img-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #3a3028, #2a2418);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 12px;
+    }
+
+    /* ========== COURSE SECTION ========== */
+    .courses { background: var(--bg-dark); }
+    .course-category {
+      background: var(--gold-btn);
+      color: var(--white);
+      padding: 12px 24px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 8px;
+    }
+    .course-category-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      max-width: 900px;
+      margin: 0 auto 28px;
+      line-height: 2;
+    }
+    .course-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 60px;
+    }
+    .course-card { background: var(--bg-mid); overflow: hidden; }
+    .course-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #3a3028;
+      overflow: hidden;
+    }
+    .course-card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .course-card-body { padding: 20px; }
+    .course-card-tag {
+      font-size: 9px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .course-card-title {
+      font-size: 15px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+    .course-card-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 2;
+    }
+    .course-divider {
+      width: 100%; height: 1px;
+      background: rgba(255,255,255,0.08);
+      max-width: 900px;
+      margin: 0 auto 48px;
+    }
+    .stepup-title {
+      font-size: 16px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      max-width: 900px;
+      margin: 0 auto 12px;
+      border-bottom: 1px solid rgba(184,150,46,0.4);
+      padding-bottom: 12px;
+    }
+    .stepup-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      max-width: 900px;
+      margin: 0 auto 28px;
+      line-height: 2.2;
+    }
+
+    /* ========== OVERSEAS SECTION ========== */
+    .overseas { background: var(--bg-mid); }
+
+    /* ========== INSTRUCTORS ========== */
+    .instructors { background: var(--bg-dark); }
+    .instructor-card {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      background: var(--bg-mid);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      padding: 32px;
+    }
+    .instructor-name { font-size: 20px; letter-spacing: 3px; margin-bottom: 6px; }
+    .instructor-role { font-size: 10px; color: var(--gold); letter-spacing: 2px; margin-bottom: 20px; }
+    .instructor-quote {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+    .instructor-body {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 2.4;
+    }
+    .instructor-photo {
+      width: 200px;
+      flex-shrink: 0;
+    }
+    .instructor-photo .img-placeholder {
+      aspect-ratio: 3/4;
+      min-height: 260px;
+    }
+
+    /* ========== ACCESS ========== */
+    .access { background: var(--bg-mid); }
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .access-card { }
+    .access-location {
+      font-size: 9px;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .access-name {
+      text-align: center;
+      font-size: 15px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .access-map {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #3a4050;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .access-map iframe { width: 100%; height: 100%; border: 0; }
+    .access-map .img-placeholder {
+      height: 100%;
+      background: linear-gradient(135deg, #2a3040, #3a4050);
+      font-size: 11px;
+    }
+    .access-address {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 2;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .access-address + .access-address { margin-top: 4px; }
+    .map-link {
+      color: var(--gold);
+      font-size: 10px;
+    }
+    .access-tel {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    /* ========== STICKY RIGHT BUTTON ========== */
+    .side-btn {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+    }
+    .side-btn-inner {
+      writing-mode: vertical-rl;
+      background: var(--gold-btn);
+      color: var(--white);
+      padding: 20px 10px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .side-btn-inner::after {
+      content: '→';
+      writing-mode: horizontal-tb;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"><img src="images/hero-bg.jpg" alt=""></div>
+    <div class="hero-content">
+      <div class="hero-logo">Expanse..</div>
+      <div class="hero-school">School</div>
+      <h1 class="hero-title">生涯の仕事 エクスパンスセラピストへ</h1>
+      <p class="hero-subtitle">
+        恵比寿・池袋・銀座にサロンを展開しているアーユルヴェーダサロン「Expanse...」の技術を、<br>
+        開業までマンツーマンで学べます。
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="#">HOME</a>
+    <span>&gt;</span>
+    <span>スクール紹介</span>
+  </div>
+
+  <!-- ABOUT SCHOOL -->
+  <section class="about-school">
+    <h2 class="section-title">エクスパンススクールとは？</h2>
+    <div class="section-line"></div>
+    <div class="about-inner">
+      <div>
+        <p class="about-lead">
+          基礎から実技、<br>
+          そしてサロン経営のノウハウまで。<br>
+          本物の技術を、マンツーマンで学べます。
+        </p>
+        <p class="about-body">
+          Expanse.. School（エクスパンススクール）は、国内のスクールでありながら本場インドまで赴いて学んできたインストラクターがおり本物の技術が学べます。初めて学ぶ方も、開業されたい方も、新メニュー導入を考えている方も、マンツーマンだからこそ、皆様のペースで学んでいただけます。
+        </p>
+        <a href="#" class="btn-outline">スクールサイトを詳しく見る</a>
+      </div>
+      <div class="about-image">
+        <img src="images/about-photo.jpg" alt="施術写真" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="courses">
+    <h2 class="section-title">コース紹介</h2>
+    <div class="section-line"></div>
+    <p class="section-subtitle">
+      Expanse.. Schoolでは、国内校・海外校あわせて幅広いコースをご用意しております。<br>
+      初めての方からステップアップを目指す方まで、学びたい内容や時間に合わせてお選びいただけます。
+    </p>
+
+    <div class="course-category">セラピスト養成講座コース（国内校）</div>
+    <p class="course-category-desc">主に以下の4つのコースをご用意しております。受講される方の学びたい内容や時間に合わせてお選びいただけます。</p>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-domestic1.jpg" alt="アーユルヴェーダベーシックマスターコース"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">オンライン講座</div>
+          <div class="course-card-title">アーユルヴェーダベーシックマスターコース</div>
+          <p class="course-card-desc">「オンラインでアーユルヴェーダを学びたい！」アーユルヴェーダセラピストに向けて、オンラインでご自宅から学べるコースです。</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-domestic2.jpg" alt="基礎コース"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">アーユルヴェーダの基礎から学ぶ</div>
+          <div class="course-card-title">基礎コース</div>
+          <p class="course-card-desc">「基礎からしっかりと学びたい！」アーユルヴェーダの基本理論とオイルトリートメントテクニックを基礎から学び、体質診断や生活習慣などアドバイスできるセラピストを目指しましょう！</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-domestic3.jpg" alt="じっくりコース"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">基本から応用まで幅広く学ぶ</div>
+          <div class="course-card-title">じっくりコース</div>
+          <p class="course-card-desc">「基礎も実技も幅広く学びたい！」アーユルヴェーダ・トリートメントの基本的なテクニックと身体を理解した上で学べる実技内容、また、本場インドのカリキュラムをもとに専門知識を習得できるコースです。</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-domestic4.jpg" alt="独立・開業コース"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">すぐにスタートできる開業商材セット付き</div>
+          <div class="course-card-title">独立・開業コース</div>
+          <p class="course-card-desc">「開業まで学びたい！」自分だけのセラピストとして開業できる実践力と資格を身につけることができます。総合プロコースです！</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-divider"></div>
+
+    <div class="stepup-title">アーユルヴェーダステップアップコース</div>
+    <p class="stepup-desc">
+      セラピストとしてさらなる高みを目指したい方にオススメの、3つの短期間コースです。<br>
+      セラピスト養成講座コースとステップアップコースを同時に受講すると、より技術の幅を広げることができます。
+    </p>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-shirodhara.jpg" alt="シローダーラーコース"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">究極の癒し・頭のトリートメントを学ぶ</div>
+          <div class="course-card-title">シローダーラーコース</div>
+          <p class="course-card-desc">
+            絶え間なく頭に注し続ける究極の癒し、脳のトリートメント。
+            皮膚の張やなどのトリートメント。<br>
+            美しい髪を毛根から養い、リラクゼーション効果の高いヘッドマッサージも含めた講座です。
+          </p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-facial.jpg" alt="フェイシャルコース"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">しわ・たるみなどの解消法を学ぶ</div>
+          <div class="course-card-title">フェイシャルコース</div>
+          <p class="course-card-desc">
+            しわ、たるみ等のあらゆる症状に効果的。
+            スチーマーや機械を一切使わず、アーユルヴェーダだからこそすべてオールハンドです！<br>
+            お客様が喜んでリピートして頂けるテクニックを学べます。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-divider"></div>
+
+    <!-- OVERSEAS COURSES -->
+    <div class="course-category" style="margin-top:0;">セラピスト養成講座コース（海外校）</div>
+    <div class="course-grid" style="margin-top:20px;">
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-india-kerala.jpg" alt="インド・ケララ"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">究極のアーユルヴェーダ体験</div>
+          <div class="course-card-title">インド・ケララ 6泊8日コース</div>
+          <p class="course-card-desc">創業17年を迎えたエクスパンスお墨付きの、本場アーユルヴェーダドクター監修によるリトリート体験プログラム。</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-india.jpg" alt="インド校"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">インドで学ぶアーユルヴェーダ</div>
+          <div class="course-card-title">インド校</div>
+          <p class="course-card-desc">「本場インドで本格的に学びたい！」すでにアーユルヴェーダの基本を習得され、その他のトリートメント法をさらに学びたい方にオススメです！</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-hawaii.jpg" alt="ハワイ校"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">ハワイで学ぶ、アーユルヴェーダ・ロミロミの習得！</div>
+          <div class="course-card-title">ハワイ校</div>
+          <p class="course-card-desc">「ハワイのロミロミも学びたい！」アーユルヴェーダ技術をベースにロミロミの手技を融合させた、ハイレベルな施術技術を取得できます！日本人トレーナーが対応いたします。</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-img"><img src="images/course-bali.jpg" alt="バリ校"></div>
+        <div class="course-card-body">
+          <div class="course-card-tag">バリでアーユルヴェーダマッサージ資格を取得できます！</div>
+          <div class="course-card-title">バリ校</div>
+          <p class="course-card-desc">「バリのバリニーズも学びたい！」本場バリでしか学べることのできないバリニーズを資格できます！日本人トレーナーが対応いたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section class="instructors">
+    <h2 class="section-title">インストラクター紹介</h2>
+    <div class="section-line"></div>
+
+    <div class="instructor-card">
+      <div>
+        <div class="instructor-name">田中 麗華</div>
+        <div class="instructor-role">代表理事</div>
+        <p class="instructor-body">
+          様々な場面で人を惹きつけ活躍している人は、表面的な美しさだけでなく、体も健康で生き生きしている。私はそのような人を身近で見続けてきました。また、この様な人が多くなれば、社会全体が活性化していくのではないかと考え続けてきました。<br><br>
+          弊社は17年以上アーユルヴェーダサービスに特化し、技術向上を追求して参りました。<br>
+          特に、顧客満足を高めるため、医学や解剖学の視点を取り入れた独自マッサージ技術を開発することに力を注いできました。<br><br>
+          そして、インド・スリランカのアーユルヴェーダ医師と提携し、技術だけでなくオイルにおいても、本場インド・スリランカの材料を用いたこだわりのオイルを導入しております。<br><br>
+          これからも常に最新の技術導入に努め、本場のアーユルヴェーダサービス再現とこれからの時代を担うアーユルヴェーダセラピストの育成に注力して参ります。<br>
+          当社の柱である「アーユルヴェーダサービスの提供」を通して、一人でも多くの人たちの美容と健康の実現、そして一人でも多くの人たちが、幸福な気持ちで日々過ごしていただけるよう精一杯努力して参ります。<br><br>
+          「人間は健康でなければ何もできない」
+        </p>
+      </div>
+      <div class="instructor-photo">
+        <img src="images/instructor-tanaka.jpg" alt="田中 麗華" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+      </div>
+    </div>
+
+    <div class="instructor-card">
+      <div>
+        <div class="instructor-name">井澤 美夏</div>
+        <div class="instructor-role">Expanse.. School理事 兼 Expanse.. 銀座SPAセラピスト</div>
+        <blockquote class="instructor-quote">
+          「丁寧に、大切に、生きるということ。<br>
+          　新しい一歩に寄り添える存在でありたい。」
+        </blockquote>
+        <p class="instructor-body">
+          〜アーユルヴェーダとの出会い〜<br>
+          デスクワークをしていた２０代の頃、少しずつ身体に不調が出始め、様々なトリートメントを受けましたが、なかなか良くならず漢方を試したり、病院にも行っても特に病気ではないと言われ、そんな時に初めてアーユルヴェーダを体験したのが始まりです。<br><br>
+          体も気持ちも驚くほど楽になり感動したことを覚えています。「アーユルヴェーダを学びたい、周りの人にも楽になってほしい」という想いですぐにインドへ渡り、ドクターに学び、その後エクスパンスに出会うことができました。<br><br>
+          アーユルヴェーダに触れる中で「丁寧に、大切に、自分と向き合いながら生きる」ということを日々学んでいます。<br>
+          様々なオイル治療を受けたり、食事療法を試したり、インド・スリランカでは本当に様々な手法が存在するアーユルヴェーダ。知れば知るほど奥深いものです。<br><br>
+          これから新しいスタートをきる皆様の第一歩に寄り添える存在になりたい。皆様にお会いできることを心より楽しみにしております。
+        </p>
+      </div>
+      <div class="instructor-photo">
+        <img src="images/instructor-izawa.jpg" alt="井澤 美夏" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESS -->
+  <section class="access">
+    <h2 class="section-title">アクセス</h2>
+    <div class="section-line"></div>
+    <div class="access-grid">
+      <div class="access-card">
+        <div class="access-location">GINZA</div>
+        <div class="access-name">エクスパンス・アーユルヴェーダスクール<br>銀座校</div>
+        <div class="access-map">
+          <img src="images/access-map-ginza.jpg" alt="銀座校マップ" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="access-address">
+          <span>📍</span>
+          <span>東京都中央区銀座7-9-11 モンプラン銀座ビル8階 <a href="#" class="map-link">MAP ▶</a></span>
+        </div>
+        <div class="access-tel">📞 03-6263-9504</div>
+      </div>
+      <div class="access-card">
+        <div class="access-location">IKEBUKURO</div>
+        <div class="access-name">エクスパンス・アーユルヴェーダスクール<br>池袋校</div>
+        <div class="access-map">
+          <img src="images/access-map-ikebukuro.jpg" alt="池袋校マップ" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="access-address">
+          <span>📍</span>
+          <span>東京都豊島区 南池袋1-17-2 南池袋1-Nビル6階 <a href="#" class="map-link">MAP ▶</a></span>
+        </div>
+        <div class="access-tel">📞 0800-800-1787</div>
+      </div>
+      <div class="access-card">
+        <div class="access-location">EBISU</div>
+        <div class="access-name">エクスパンス・アーユルヴェーダスクール<br>恵比寿校</div>
+        <div class="access-map">
+          <img src="images/access-map-ebisu.jpg" alt="恵比寿校マップ" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="access-address">
+          <span>📍</span>
+          <span>東京都渋谷区恵比寿4-3-1 クイズ恵比寿3F① <a href="#" class="map-link">MAP ▶</a></span>
+        </div>
+        <div class="access-tel">📞 03-3442-6656</div>
+      </div>
+      <div class="access-card">
+        <div class="access-location">CHIGASAKI</div>
+        <div class="access-name">エクスパンス・アーユルヴェーダスクール<br>茅ヶ崎校</div>
+        <div class="access-map">
+          <img src="images/access-map-chigasaki.jpg" alt="茅ヶ崎校マップ" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="access-address">
+          <span>📍</span>
+          <span>神奈川県茅ヶ崎市中海岸2-1-1 シャトレMA2階 <a href="#" class="map-link">MAP ▶</a></span>
+        </div>
+        <div class="access-tel">📞 0467-26-3387</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIDE BUTTON -->
+  <div class="side-btn">
+    <div class="side-btn-inner">ご予約</div>
+  </div>
+
+</body>
+</html>
